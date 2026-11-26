@@ -1,63 +1,65 @@
-# **SSP - Spring 框架漏洞扫描工具**
+<p align="right"><strong>English</strong> | <a href="README_CN.md">简体中文</a></p>
+
+# **SSP - Spring Framework Vulnerability Scanner**
 
 [![CI](https://github.com/sspsec/Scan-Spring-GO/actions/workflows/ci.yml/badge.svg)](https://github.com/sspsec/Scan-Spring-GO/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/sspsec/Scan-Spring-GO)](https://github.com/sspsec/Scan-Spring-GO/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<img src="https://socialify.git.ci/sspsec/Scan-Spring-GO/image?description=1&descriptionEditable=%E9%92%88%E5%AF%B9SpringBoot%E7%9A%84%E6%B8%97%E9%80%8F%E5%B7%A5%E5%85%B7%EF%BC%8CSpringBoot%E6%BC%8F%E6%B4%9E%E5%88%A9%E7%94%A8%E5%B7%A5%E5%85%B7&font=JetBrains%20Mono&forks=1&language=1&logo=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F142762749%3Fv%3D4&name=1&owner=1&pattern=Matrix&stargazers=1&theme=Dark" alt="Scan-Spring-GO" width="640" height="320" />
+<img src="https://socialify.git.ci/sspsec/Scan-Spring-GO/image?description=1&descriptionEditable=Spring%20Boot%20%26%20Spring%20Framework%20Vulnerability%20Scanner%20in%20Go&font=JetBrains%20Mono&forks=1&language=1&logo=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F142762749%3Fv%3D4&name=1&owner=1&pattern=Matrix&stargazers=1&theme=Dark" alt="Scan-Spring-GO" width="640" height="320" />
 
-## 🚀 简介
+## 🚀 Overview
 
-SSP 是一个使用 Go 语言实现的轻量、高效的 Spring 全家桶漏洞扫描与利用工具：支持 17 个漏洞模块的检测与利用、actuator/swagger/druid 信息泄露探测、自定义字典、并发限速控制，并内置 **MCP 服务端**——可将全部能力暴露给 AI 客户端（Claude Desktop、ZCode、Cursor 等），实现"AI 一句话完成从指纹识别到漏洞利用"的自动化渗透链路。
+SSP is a lightweight, high-performance vulnerability scanner and exploitation tool for the Spring ecosystem written in Go. It supports detection and exploitation across 17 vulnerability modules, information-leak endpoint probing (Actuator / Swagger / Druid), custom wordlists, concurrency and rate-limiting controls, and a built-in **MCP server**—exposing all capabilities to AI clients (Claude Desktop, ZCode, Cursor, etc.) for end-to-end AI-assisted fingerprinting, scanning, and validation.
 
-> 🤖 **本项目 v2.x 由 AI 全程重构**：架构重设计、17 个漏洞模块统一接口化、单元测试与 CI、MCP 服务端，全部由 AI（ZCode）完成，人工负责需求、验收与真实环境实测。
-
-------
-
-## 🛠️ 功能特性
-
-- **多漏洞检测与利用**：17 个漏洞模块统一接口化（无害检测 `Detect` / 受控利用 `Exploit`），新增漏洞只需添加一个文件
-- **信息泄露探测**：内置 210+ 端点字典（actuator/swagger/druid），支持 `-d` 合并、`-D` 替换自定义字典
-- **双运行形态**：CLI 命令行 + MCP 服务端（stdio），检测与利用能力以结构化 JSON 输出
-- **并发与限速**：worker pool + 全局限速 + 上下文取消，长时间运行状态稳定
-- **安全闸门**：MCP 模式支持目标白名单（`--scope`）、利用工具独立开关（`--enable-exploit`）、全调用审计日志
-- **彩色输出**：终端彩色文本 + 无色结果落盘，批量扫描互不干扰
+> 🤖 **v2.x was refactored end-to-end with AI**: architecture redesign, unified interface across all 17 vulnerability modules, unit tests & CI, and the MCP server were implemented by AI (ZCode), with human specification, review, and real-world environment testing.
 
 ------
 
-## 🔥 支持的漏洞（17 个）
+## 🛠️ Features
 
-**RCE / SpEL 注入**
+- **Multi-Vulnerability Detection & Exploitation**: 17 vulnerability modules behind a unified interface (safe `Detect` / controlled `Exploit`); adding a new vulnerability only requires adding a single file.
+- **Information-Leak Probing**: Built-in wordlist of 210+ endpoints (Actuator / Swagger / Druid), supporting `-d` to merge or `-D` to replace with custom wordlists.
+- **Dual Mode**: CLI binary + MCP server (`stdio`), returning structured JSON for both detection and exploitation.
+- **Concurrency & Rate Limiting**: Worker pool + global rate limiting + context cancellation for stable long-running scans.
+- **Safety Gates**: MCP mode enforces target allowlisting (`--scope`), opt-in exploitation (`--enable-exploit`), and full invocation audit logging.
+- **Clean Output**: Colored terminal output + plain-text file output for batch scans.
 
-- **CVE-2022-22965** Spring Framework RCE（Spring4Shell）
+------
+
+## 🔥 Supported Vulnerabilities (17 Modules)
+
+**RCE / SpEL Injection**
+
+- **CVE-2022-22965** Spring Framework RCE (Spring4Shell)
 - **CVE-2022-22963** Spring Cloud Function SpEL RCE
 - **CVE-2022-22947** Spring Cloud Gateway SpEL RCE
 - **CVE-2018-1273** Spring Data Commons SpEL RCE
 - **CVE-2018-1270** Spring Messaging STOMP selector SpEL RCE
-- **CVE-2017-8046** Spring Data REST PATCH 路径 SpEL RCE
-- **CVE-2017-4971** Spring WebFlow transition 参数 SpEL RCE
-- **CVE-2016-4977** Spring Security OAuth2 response_type SpEL RCE（回显型）
+- **CVE-2017-8046** Spring Data REST PATCH path SpEL RCE
+- **CVE-2017-4971** Spring WebFlow `transition` parameter SpEL RCE
+- **CVE-2016-4977** Spring Security OAuth2 `response_type` SpEL RCE (with command output)
 
-**信息泄露 / 文件读取**
+**Information Disclosure / File Read / Auth Bypass**
 
-- **CVE-2025-41243** Spring Cloud Gateway 环境属性修改（可扩展任意文件读取）
-- **CVE-2025-41242** Spring Framework + Jetty URI 解析不一致路径穿越（Ghost Bits）
-- **CVE-2021-21234** Spring Boot log view 任意文件读取
-- **CVE-2022-22978** Spring Security RegexRequestMatcher 认证绕过
+- **CVE-2025-41243** Spring Cloud Gateway environment property modification (extensible to arbitrary file read)
+- **CVE-2025-41242** Spring Framework + Jetty URI parsing mismatch path traversal (Ghost Bits)
+- **CVE-2021-21234** Spring Boot log view arbitrary file read
+- **CVE-2022-22978** Spring Security `RegexRequestMatcher` authentication bypass
 
-**反序列化 / 上传**
+**Deserialization / File Upload**
 
-- **CVE-2024-37084** Spring Cloud Data Flow / Skipper 反序列化 RCE
-- **SnakeYAML-RCE** Spring Boot 配置注入反序列化
-- **Eureka-Xstream-RCE** Eureka XStream 反序列化
-- **Jolokia-JNDI-RCE** Jolokia 配置不当导致 RCE
-- **JeeSpring-2023** JeeSpringCloud 任意文件上传
+- **CVE-2024-37084** Spring Cloud Data Flow / Skipper deserialization RCE
+- **SnakeYAML-RCE** Spring Boot config injection deserialization
+- **Eureka-Xstream-RCE** Eureka XStream deserialization
+- **Jolokia-JNDI-RCE** Jolokia misconfiguration RCE
+- **JeeSpring-2023** JeeSpringCloud arbitrary file upload
 
 ------
 
-## 📜 使用方法
+## 📜 Usage
 
-### 🔍 漏洞检测（命中后可交互利用）
+### 🔍 Vulnerability Detection (with Interactive Exploitation)
 
 ```bash
 ssp -v http://example.com
@@ -65,43 +67,42 @@ ssp -v http://example.com
 
 <img width="1512" height="887" alt="image" src="https://github.com/user-attachments/assets/d2892c53-3311-4ce3-8e93-2d1e5b68e7e8" />
 
+*Automatically performs fingerprinting and non-destructive detection across all modules, then lists exploitable modules so you can choose whether to enter an interactive shell.*
 
-*自动完成指纹识别 + 全部漏洞的无害检测，命中后列出可利用模块，自主选择是否进入交互 shell。*
-
-### 🧪 非交互命令执行
+### 🧪 Non-Interactive Command Execution
 
 ```bash
-ssp -v http://example.com -c "id"                    # 首个命中且可利用的模块
-ssp -v http://example.com -ce CVE-2022-22947 -c "id" # 指定漏洞模块执行
+ssp -v http://example.com -c "id"                    # First matched & exploitable module
+ssp -v http://example.com -ce CVE-2022-22947 -c "id" # Target a specific CVE module
 ```
 
-*脚本化/AI 调用推荐形态：探测 → 命中 → 执行 → 结构化结果。*
+*Recommended for scripting and AI automation: probe → match → execute → structured result.*
 
-### 🔍 单 URL 信息泄露扫描
+### 🔍 Single URL Info-Leak Scan
 
 ```bash
 ssp -u http://example.com
 ```
+
 <img width="1162" height="711" alt="image" src="https://github.com/user-attachments/assets/c9cdcfd4-93fc-4837-81ef-c1d2a98ecbf8" />
 
-
-### 📄 批量扫描
-
-```bash
-ssp -uf urls.txt        # 批量信息泄露
-ssp -vf urls.txt        # 批量漏洞检测
-```
-
-### 📚 自定义字典
+### 📄 Batch Scanning
 
 ```bash
-ssp -u http://example.com -d mydict.txt   # 与内置字典合并（自动去重）
-ssp -u http://example.com -D mydict.txt   # 完全替换内置字典
+ssp -uf urls.txt        # Batch info-leak scan
+ssp -vf urls.txt        # Batch vulnerability detection
 ```
 
-*字典每行一条路径，支持 `#` 注释，自动去 BOM、去重、清洗开头 `/`。*
+### 📚 Custom Wordlists
 
-### 🕹️ 代理 / 限速 / 并发
+```bash
+ssp -u http://example.com -d mydict.txt   # Merge with built-in wordlist (auto-deduplicated)
+ssp -u http://example.com -D mydict.txt   # Replace built-in wordlist completely
+```
+
+*One path per line; `#` comments supported; automatically strips BOM, deduplicates, and normalizes leading `/`.*
+
+### 🕹️ Proxy / Rate Limiting / Concurrency
 
 ```bash
 ssp -u http://example.com -p socks5://127.0.0.1:1080 -t 30 -delay 1 -timeout 5
@@ -109,37 +110,37 @@ ssp -u http://example.com -p socks5://127.0.0.1:1080 -t 30 -delay 1 -timeout 5
 
 ------
 
-## 🧑‍💻 命令行参数
+## 🧑‍💻 CLI Flags
 
-| 参数 | 说明 |
+| Flag | Description |
 | --- | --- |
-| `-u <url>` | 对单个 URL 进行信息泄露扫描 |
-| `-uf <file>` | 批量信息泄露扫描 |
-| `-v <url>` | 对单个 URL 进行漏洞检测（命中后可交互利用） |
-| `-vf <file>` | 批量漏洞检测 |
-| `-c <cmd>` | 命中后执行单条命令（配合 `-v`，非交互） |
-| `-ce <cve>` | 指定执行命令的漏洞 ID |
-| `-p <proxy>` | 代理，格式 `socks5\|http://user:pass@host:port` |
-| `-d <file>` | 自定义字典，与内置合并（`#` 为注释） |
-| `-D <file>` | 自定义字典，完全替换内置 |
-| `-t <n>` | 单目标端点探测并发数（默认 20） |
-| `-o <file>` | 泄露扫描结果输出文件（默认 result.txt） |
-| `-debug` | 输出每个失败请求的详情 |
-| `-delay <s>` | 请求全局间隔（秒），0 为不限速 |
-| `-timeout <s>` | 单请求超时（秒），默认 6 |
-| `-version` | 输出版本号 |
+| `-u <url>` | Run info-leak scan on a single URL |
+| `-uf <file>` | Batch info-leak scan from file |
+| `-v <url>` | Run vulnerability detection on a single URL (interactive shell on hit) |
+| `-vf <file>` | Batch vulnerability detection from file |
+| `-c <cmd>` | Execute a single command on hit (non-interactive, used with `-v`) |
+| `-ce <cve>` | Specify the CVE/module ID to execute the command against |
+| `-p <proxy>` | Proxy URL, e.g. `socks5\|http://user:pass@host:port` |
+| `-d <file>` | Custom wordlist merged with built-in list (`#` for comments) |
+| `-D <file>` | Custom wordlist replacing the built-in list |
+| `-t <n>` | Concurrency per target for endpoint probing (default: 20) |
+| `-o <file>` | Output file for info-leak scan results (default: `result.txt`) |
+| `-debug` | Print detailed error info for failed requests |
+| `-delay <s>` | Global request interval in seconds (0 = unlimited) |
+| `-timeout <s>` | Per-request timeout in seconds (default: 6) |
+| `-version` | Print version information |
 
 ------
 
-## 🤖 MCP 模式（AI 调用）
+## 🤖 MCP Mode (AI Integration)
 
-将全部检测/利用能力暴露给 AI 客户端（Claude Desktop、ZCode、Cursor 等）：
+Expose all detection and exploitation tools to AI clients (Claude Desktop, ZCode, Cursor, etc.):
 
 ```bash
 ssp mcp --scope 127.0.0.1 --enable-exploit
 ```
 
-### MCP 客户端配置示例
+### Example MCP Client Configuration
 
 ```json
 {
@@ -152,26 +153,26 @@ ssp mcp --scope 127.0.0.1 --enable-exploit
 }
 ```
 
-### 工具清单
+### Available Tools
 
-| 工具 | 说明 |
+| Tool | Description |
 | --- | --- |
-| `list_vulns` | 列出支持的漏洞模块（ID/类型/严重级别/参数说明） |
-| `spring_fingerprint` | Spring 指纹识别 |
-| `spring_leak_scan` | actuator/swagger/druid 信息泄露探测 |
-| `spring_vuln_detect` | 全部（或指定 CVE 的）无害检测 |
-| `spring_exploit` | 利用执行（**需 `--enable-exploit` 显式开启**） |
-| `batch_scan` | 多目标批量检测 |
+| `list_vulns` | List supported vulnerability modules (ID, type, severity, parameters) |
+| `spring_fingerprint` | Spring framework fingerprinting |
+| `spring_leak_scan` | Actuator / Swagger / Druid info-leak probing |
+| `spring_vuln_detect` | Non-destructive detection for all or a specific CVE |
+| `spring_exploit` | Exploitation execution (**requires explicit `--enable-exploit`**) |
+| `batch_scan` | Multi-target batch detection |
 
-### 安全闸门
+### Safety Gates
 
-- `--scope`：目标白名单（域名/IP），出界请求直接拒绝
-- `spring_exploit` 默认不注册，必须显式 `--enable-exploit` 启动
-- 每次工具调用写 stderr 审计日志（时间/工具/目标/参数）
+- `--scope`: Target allowlist (domains/IPs); out-of-scope requests are rejected immediately.
+- `spring_exploit` is not registered by default and requires `--enable-exploit` explicitly.
+- Every tool call writes an audit log entry to `stderr` (timestamp, tool, target, arguments).
 
 ------
 
-## 📦 构建
+## 📦 Build
 
 ```bash
 go build -o ssp .
@@ -180,27 +181,27 @@ go test ./...
 
 ------
 
-## ⚠️ 注意事项
+## ⚠️ Notes
 
-- 使用本工具进行漏洞扫描时，请务必遵守法律法规，仅在授权的范围内进行操作。
-- 任何未经授权的系统扫描和利用行为可能触犯法律，用户应自行承担责任。
-- 部分利用会修改目标运行时状态（如 CVE-2025-41243 的属性修改、CVE-2022-22965 的日志阀门），工具会在结束后尽力恢复，完整恢复建议重启目标服务。
-
-------
-
-## 📢 免责声明
-
-本工具仅供技术研究和教育使用，请勿用于非法活动。若使用者因此产生任何法律责任，作者概不负责。
+- Always comply with applicable laws and regulations and only scan targets you are explicitly authorized to test.
+- Unauthorized scanning or exploitation may violate laws; users assume full responsibility for their actions.
+- Some exploits modify target runtime state (e.g., property changes in CVE-2025-41243 or log valves in CVE-2022-22965). The tool attempts to restore state afterward, though restarting the target service is recommended for full cleanup.
 
 ------
 
-## ⭐ 最后
+## 📢 Disclaimer
 
-如果您觉得本工具有用，请为作者主页点个⭐，并关注公众号：**SSP安全研究**。
+This tool is intended strictly for technical research and educational purposes. Do not use it for illegal activities. The author assumes no responsibility for any legal liability arising from misuse.
 
-如果有任何问题或者希望添加新功能，请提交工单给我！我们会尽力改进工具，提供更多功能和支持。
+------
 
-![扫码关注公众号](https://github.com/sspsec/ssp/assets/142762749/0654010c-cdcc-4cf5-8f22-fc33b8d86642)
+## ⭐ Support
+
+If you find this project helpful, please leave a ⭐ on the repository and follow the WeChat Official Account: **SSP安全研究**.
+
+Feel free to open an issue for bug reports or feature requests!
+
+![WeChat Official Account QR Code](https://github.com/sspsec/ssp/assets/142762749/0654010c-cdcc-4cf5-8f22-fc33b8d86642)
 
 ## Star History
 
